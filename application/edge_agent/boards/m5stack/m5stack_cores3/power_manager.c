@@ -127,7 +127,7 @@ int cores3_power_manager_init(void *config, int cfg_size, void **device_handle)
 
     const uint8_t lcd_bl_en[]  = {0x90, 0xBF};          // AXP DLDO1 Enable
     ESP_RETURN_ON_ERROR(i2c_master_transmit(handle->pm_handle, lcd_bl_en, sizeof(lcd_bl_en), 1000), TAG, "I2C write failed");
-    const uint8_t lcd_bl_val[] = {0x99, 0b00011000};    // AXP DLDO1 voltage
+    const uint8_t lcd_bl_val[] = {0x99, 0b00010101};    // AXP DLDO1 voltage
     ESP_RETURN_ON_ERROR(i2c_master_transmit(handle->pm_handle, lcd_bl_val, sizeof(lcd_bl_val), 1000), TAG, "I2C write failed");
 
     *device_handle = handle;

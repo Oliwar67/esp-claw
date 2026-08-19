@@ -49,7 +49,7 @@ peripherals:
     config:
       # spi_bus_config_t fields
       spi_bus_config:
-        spi_port: SPI2_HOST
+        spi_port: SPI3_HOST
         mosi_io_num: 37
         miso_io_num: 35
         sclk_io_num: 36

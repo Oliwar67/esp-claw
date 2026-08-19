@@ -67,19 +67,6 @@ devices:
         address: 0x80
         frequency: 400000
 
-  # SD Card Configuration, it is recommended not to use it with LCD.
-  # Using them simultaneously may cause SD card mount failure or program
-  # crashes due to SPI resource conflicts.
-  # - name: fs_sdcard
-  #   type: fs_fat
-  #   sub_type: spi
-  #   config:
-  #     sub_config:
-  #       cs_gpio_num: 4
-  #       frequency: SDMMC_FREQ_DEFAULT
-  #   peripherals:
-  #     - name: spi_master
-
   - name: display_lcd
     chip: ili9341
     type: display_lcd
@@ -109,6 +96,19 @@ devices:
         flags:
           reset_active_high: true
 
+    peripherals:
+      - name: spi_master
+
+  # SD Card Configuration
+  # CoreS3: SD card shares the SPI bus with the LCD.
+  # The display is initialized first, then the SD card is mounted.
+  - name: fs_sdcard
+    type: fs_fat
+    sub_type: spi
+    config:
+      sub_config:
+        cs_gpio_num: 4
+        frequency: SDMMC_FREQ_DEFAULT
     peripherals:
       - name: spi_master
 
